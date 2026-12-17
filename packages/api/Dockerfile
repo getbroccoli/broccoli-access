@@ -2,9 +2,9 @@
 # The Broccoli Access image: the API, the built web app and the migrations.
 # Build from the repository root: docker build -f packages/api/Dockerfile .
 
-FROM node:24.21.0-bookworm AS dependencies
+FROM node:26.15.0-bookworm AS dependencies
 WORKDIR /repo
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 # Each build runs its own code generation after copying its sources.
 COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json patches packages/*/package.json ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
@@ -21,7 +21,7 @@ FROM dependencies AS web-build
 COPY --parents packages/web packages/extension packages/api/src/**/*.graphql ./
 RUN pnpm build --filter=@broccoli-access/web
 
-FROM node:24.21.0-bookworm-slim
+FROM node:26.15.0-bookworm-slim
 ENV NODE_ENV=production PORT=3000 WEB_DIR=/app/web
 WORKDIR /app/api
 # A new named volume copies this folder's owner, so the app can write its secrets.

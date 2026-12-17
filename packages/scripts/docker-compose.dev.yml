@@ -2,7 +2,7 @@
 # which installs node_modules on the host first. Relative paths resolve from the repository root.
 
 x-dev-service: &dev-service
-  image: node:24.21.0-bookworm
+  image: node:26.15.0-bookworm
   # The host user, so files written to the checkout (routeTree.gen.ts) stay theirs.
   user: ${HOST_UID:?Start the development stack with pnpm dev}:${HOST_GID:?Start the development stack with pnpm dev}
   init: true
