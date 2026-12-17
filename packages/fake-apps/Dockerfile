@@ -2,10 +2,10 @@
 # read-only root file system. Tests only: it is never part of the production image.
 # Build from the repository root: docker build -f packages/fake-apps/Dockerfile .
 
-FROM node:24.21.0-bookworm-slim
+FROM node:26.15.0-bookworm-slim
 WORKDIR /repo
 # Corepack installs the pnpm version pinned in package.json.
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 COPY . .
 # --ignore-scripts: the root's postinstall generates code for the other packages.
 RUN pnpm install --frozen-lockfile --ignore-scripts --filter @broccoli-access/fake-apps...
